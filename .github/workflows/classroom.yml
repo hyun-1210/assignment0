@@ -31,7 +31,6 @@ jobs:
         test-name: Run ktlint
         command: ./gradlew ktlintCheck
         max-score: 100
-      run: ./gradlew ktlintCheck
 
     - name: Run Tests
       id: tests
@@ -40,6 +39,7 @@ jobs:
         test-name: Run Tests
         command: ./gradlew test
         max-score: 100
+        
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
