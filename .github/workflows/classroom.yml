@@ -25,16 +25,25 @@ jobs:
       run: chmod +x ./gradlew
 
     - name: Run ktlint
-      run: ./gradlew ktlintCheck
+      id: ktlint
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Run ktlint
+        command: ./gradlew ktlintCheck
+        max-score: 100
 
     - name: Run Tests
-      run: ./gradlew test
+      id: tests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Run Tests
+        command: ./gradlew test
+        max-score: 100
+        
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
-      # For more information on this runner, see the documentation at https://github.com/classroom-resources/autograding-grading-reporter
-      # To output the results of the tests, you can use the
-      # autograding-grading-reporter action like this:
-      # env:
-      # ADDITION-TEST_RESULTS: "${{ steps.addition - test.outputs.result }}"
-      #     with:
-      #         runners: addition-test
+      env:
+        KTLINT_RESULTS: "${{steps.ktlint.outputs.result}}"
+        TESTS_RESULTS: "${{steps.tests.outputs.result}}"
+      with:
+        runners: ktlint,tests
