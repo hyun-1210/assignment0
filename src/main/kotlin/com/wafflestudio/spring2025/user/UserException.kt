@@ -13,28 +13,28 @@ sealed class UserException(
 
 class SignUpUsernameConflictException :
     UserException(
-        errorCode = 0,
+        errorCode = 409,
         httpStatusCode = HttpStatus.CONFLICT,
         msg = "Username conflict",
     )
 
 class SignUpBadUsernameException :
     UserException(
-        errorCode = 0,
+        errorCode = 400,
         httpStatusCode = HttpStatus.BAD_REQUEST,
         msg = "Bad username",
     )
 
 class SignUpBadPasswordException :
     UserException(
-        errorCode = 0,
+        errorCode = 400,
         httpStatusCode = HttpStatus.BAD_REQUEST,
         msg = "Bad password",
     )
 
 class AuthenticateException :
     UserException(
-        errorCode = 0,
+        errorCode = 401,
         httpStatusCode = HttpStatus.UNAUTHORIZED,
         msg = "Authenticate failed",
     )
